@@ -1,0 +1,291 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 217 33% 20%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.5rem;
+
+    /* Node Colors */
+    --node-start: 142 76% 46%;
+    --node-start-bg: 142 76% 10%;
+    --node-task: 217 91% 60%;
+    --node-task-bg: 217 91% 12%;
+    --node-approval: 45 93% 47%;
+    --node-approval-bg: 45 93% 10%;
+    --node-automated: 24 95% 53%;
+    --node-automated-bg: 24 95% 10%;
+    --node-conditional: 263 70% 60%;
+    --node-conditional-bg: 263 70% 12%;
+    --node-parallel: 199 89% 48%;
+    --node-parallel-bg: 199 89% 10%;
+    --node-end: 0 0% 45%;
+    --node-end-bg: 0 0% 12%;
+
+    /* Canvas */
+    --canvas-bg: 222 47% 4%;
+    --canvas-grid: 217 33% 12%;
+    --canvas-dot: 217 33% 20%;
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 7%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 217 33% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 15%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Simulation */
+    --sim-running: 142 76% 46%;
+    --sim-paused: 45 93% 47%;
+    --sim-error: 0 84% 60%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(263 70% 60%));
+    --gradient-success: linear-gradient(135deg, hsl(142 76% 46%), hsl(199 89% 48%));
+    --gradient-warning: linear-gradient(135deg, hsl(45 93% 47%), hsl(24 95% 53%));
+    
+    /* Shadows */
+    --shadow-node: 0 4px 20px -4px hsl(0 0% 0% / 0.5);
+    --shadow-panel: 0 8px 32px -8px hsl(0 0% 0% / 0.6);
+    --shadow-glow: 0 0 40px hsl(217 91% 60% / 0.2);
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  /* React Flow Customization */
+  .react-flow__background {
+    background-color: hsl(var(--canvas-bg)) !important;
+  }
+
+  .react-flow__background-pattern {
+    fill: hsl(var(--canvas-dot)) !important;
+  }
+
+  .react-flow__edge-path {
+    stroke: hsl(var(--border)) !important;
+    stroke-width: 2 !important;
+  }
+
+  .react-flow__edge.selected .react-flow__edge-path {
+    stroke: hsl(var(--primary)) !important;
+  }
+
+  .react-flow__handle {
+    width: 10px !important;
+    height: 10px !important;
+    border: 2px solid hsl(var(--border)) !important;
+    background: hsl(var(--card)) !important;
+    transition: all 0.2s ease !important;
+  }
+
+  .react-flow__handle:hover {
+    border-color: hsl(var(--primary)) !important;
+    transform: scale(1.2) !important;
+  }
+
+  .react-flow__minimap {
+    background: hsl(var(--card)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    border-radius: var(--radius) !important;
+  }
+
+  .react-flow__minimap-mask {
+    fill: hsl(var(--background) / 0.8) !important;
+  }
+
+  .react-flow__controls {
+    background: hsl(var(--card)) !important;
+    border: 1px solid hsl(var(--border)) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: var(--shadow-panel) !important;
+  }
+
+  .react-flow__controls-button {
+    background: transparent !important;
+    border: none !important;
+    color: hsl(var(--foreground)) !important;
+    fill: hsl(var(--foreground)) !important;
+  }
+
+  .react-flow__controls-button:hover {
+    background: hsl(var(--accent)) !important;
+  }
+
+  /* Custom Node Styles */
+  .workflow-node {
+    @apply rounded-lg border shadow-lg transition-all duration-200;
+    box-shadow: var(--shadow-node);
+  }
+
+  .workflow-node:hover {
+    @apply scale-[1.02];
+  }
+
+  .workflow-node.selected {
+    @apply ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+
+  /* Node Type Variants */
+  .node-start {
+    @apply border-node-start bg-node-start-bg;
+  }
+
+  .node-task {
+    @apply border-node-task bg-node-task-bg;
+  }
+
+  .node-approval {
+    @apply border-node-approval bg-node-approval-bg;
+  }
+
+  .node-automated {
+    @apply border-node-automated bg-node-automated-bg;
+  }
+
+  .node-conditional {
+    @apply border-node-conditional bg-node-conditional-bg;
+  }
+
+  .node-parallel {
+    @apply border-node-parallel bg-node-parallel-bg;
+  }
+
+  .node-end {
+    @apply border-node-end bg-node-end-bg;
+  }
+
+  /* Simulation States */
+  .node-executing {
+    @apply animate-pulse ring-2 ring-node-start;
+  }
+
+  .node-completed {
+    @apply opacity-75;
+  }
+
+  .node-waiting {
+    @apply opacity-60;
+  }
+
+  .node-error {
+    @apply ring-2 ring-destructive;
+  }
+
+  /* Panel Transitions */
+  .panel-slide-in {
+    animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  /* Edge Animation */
+  .edge-animated {
+    stroke-dasharray: 5;
+    animation: edgeFlow 1s linear infinite;
+  }
+
+  @keyframes edgeFlow {
+    to {
+      stroke-dashoffset: -10;
+    }
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl;
+  }
+
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
